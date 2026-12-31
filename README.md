@@ -5,9 +5,6 @@ researcher selects and configures an attack from a settings file, runs the
 grayhole worked example with one script, and compares the plot and tables
 against the reference results below. Adding a new attack is one C file.
 
-For general NetSim workspace usage (paths, licensing, building, reading
-results), see `NetSim-Workspace-Guide.md`.
-
 ## What it is
 
 - A dispatcher, `src/Simulation/AODV/AF_Framework.c`, with ten connection
@@ -55,6 +52,13 @@ DROP_PROB = 0.75
 ```
 
 ## Run the worked example
+
+Grayhole comes two ways. Open the `Grayhole/N50 - Grayhole` scenario (p = 0.5) to
+try it once in the GUI, like the other attacks. For the full study — the
+delivery-vs-drop-probability curve — use the script below; it is the reason
+grayhole ships one sample scenario rather than per-seed folders (the other
+attacks are fixed, so their per-seed folders carry their results, while
+grayhole's results come from this sweep).
 
 `Scripts/grayhole_example.py` runs the grayhole example over drop probabilities
 0, 0.25, 0.5, 0.75, 1.0 with five seed pairs, removes the duplicate packets
@@ -122,9 +126,23 @@ MSBuild AODV/AODV.vcxproj -t:Rebuild -p:Configuration=Release -p:Platform=x64
 
 Output: `bin_x64/libAODV.dll`.
 
-## Reference and citation
+## References
 
-Blackhole, sinkhole, selfish and selective follow H. Ehsan and F. A. Khan,
-"Malicious AODV: Implementation and Analysis of Routing Attacks in MANETs,"
-IEEE TrustCom 2012. Grayhole is the framework's worked example. Cite that paper
-and the NetSim release used.
+Each attack follows the literature below; cite the relevant paper and the NetSim
+release used.
+
+- **AODV:** RFC 3561.
+- **Forged RREP (route-modification mechanism):** Panos et al., Computer Networks
+  (2017). doi:10.1016/j.comnet.2016.12.006
+- **Sinkhole, blackhole, grayhole (survey):** Ceviz et al., IEEE Communications
+  Surveys & Tutorials (2025). doi:10.1109/COMST.2024.3515051
+- **Blackhole and grayhole in MANETs:** Hassan et al., IEEE Access (2024).
+  doi:10.1109/ACCESS.2024.3457682
+- **Grayhole with a drop probability:** Hutchins et al., Scientific Data (2025).
+  doi:10.1038/s41597-025-05560-1
+- **Selective forwarding (DSR):** Bounouni et al., Wireless Personal Communications
+  (2021). doi:10.1007/s11277-021-09289-z
+- **Selfish node (type 1):** Rama Abirami and Sumithra, Sadhana (2018).
+  doi:10.1007/s12046-018-0803-4
+- **Wormhole (a further attack to add):** Tahboush and Agoyi, IEEE Access (2021).
+  doi:10.1109/ACCESS.2021.3051491
