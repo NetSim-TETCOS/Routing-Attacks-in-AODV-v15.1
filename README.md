@@ -51,6 +51,11 @@ ATTACKER = 22
 DROP_PROB = 0.75
 ```
 
+To attack only some applications, use `GRAYHOLE` with `DROP_PROB = 1`. A blackhole
+with `DROP_APPS` still starves the other applications, because it forges a route it
+cannot deliver. `DROP_APPS` accepts `ALL` or whole application ids of 1 or more; any
+other value stops the run.
+
 ## Run the worked example
 
 Grayhole comes two ways. Open the `Grayhole/N50 - Grayhole` scenario (p = 0.5) to
@@ -100,10 +105,17 @@ node 22, five seeds:
 ## Add a new attack
 
 `AF_Template.c` (in `src/Simulation/AODV`) is already part of the AODV project — a
-module with all ten hooks stubbed. In Visual Studio (NetSim's **Open Code**),
-**duplicate** it to a new file, e.g. `AF_Wormhole.c`. Fill in the hooks the attack
-uses (`on_rreq`, `on_rrep`, `on_data`, `on_timer`, …), register it with one
-`af_register()` call, and name it in `AF_Settings.txt` (`ATTACK = YOURNAME`).
+module with all ten hooks stubbed. In Visual Studio (NetSim's **Open Code**):
+
+1. **Duplicate** `AF_Template.c` to a new file, e.g. `AF_Wormhole.c`.
+2. **Rename** the module and its register function in the copy — `AF_TEMPLATE_MODULE`
+   and `af_register_template` (e.g. to `af_register_wormhole`). Skipping this makes the
+   build fail with `af_register_template already defined`.
+3. Fill in the hooks the attack uses (`on_rreq`, `on_rrep`, `on_data`, `on_timer`, …).
+4. In `AF_Framework.c`, declare and call the new register function inside
+   `af_register_all()`, beside `af_register_template()` and `af_register_attacks()`.
+5. Name it in `AF_Settings.txt` (`ATTACK = WORMHOLE`).
+
 Rebuild `libAODV.dll` once (it is new code); existing attacks and scenarios are
 untouched.
 
